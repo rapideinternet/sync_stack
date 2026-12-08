@@ -3,8 +3,20 @@
 A lightweight layer for running post-deploy synchronisations, similar to migrations but kept separate. It only executes sync files that have not been run before, making it handy for CI/CD pipelines or multi-database setups where environments may be out of sync.
 
 ## Requirements
-- PHP ^8.0
-- Laravel 11.41.3^/12^
+- PHP ^8.2 (Laravel 13 requires PHP ^8.3)
+- Laravel ^12.0 or ^13.0
+
+## Development
+Install dependencies with PHP 8.2 or newer and Composer, then run the Pest suite:
+
+```bash
+composer install
+composer test
+```
+
+The test suite supports Testbench 10 with Laravel 12 and Testbench 11 with Laravel 13. Composer selects Pest 3 on PHP 8.2 or Pest 4 on newer PHP versions.
+
+Method injection in `sync()` and `rollback()` follows the installed Laravel version. Laravel 12 automatically resolves an unbound nullable class parameter such as `sync(?SomeService $service = null)`; Laravel 13 respects its `null` default. Use `sync(SomeService $service)` to require automatic resolution on both versions.
 
 ## Installation
 ```bash

@@ -14,8 +14,8 @@ class RollbackSynchronisationCommand extends InstantiatorCommand {
 
     protected $signature = 'sync:rollback
     {--continueOnFailure : By default it stops rolling back syncs if one errors out. If syncs are order agnostic, you may want to continue to rollback the next sync if one fails.}
-    {--batch=: Rollback a specific batch}
-    {--path=: rollback a specific sync by path. This uses a case insensitive like, so partial matches can be used to grab more than one sync}';
+    {--batch= : Rollback a specific batch}
+    {--path= : rollback a specific sync by path. This uses a case insensitive like, so partial matches can be used to grab more than one sync}';
 
     protected $description = 'Rollback last or specific batch of sync commands.';
 

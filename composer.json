@@ -17,10 +17,10 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": "^8.0.0",
-        "illuminate/support": "^11.41.3 || ^12.0",
-        "illuminate/console": "^11.41.3 || ^12.0",
-        "illuminate/database": "^11.41.3 || ^12.0"
+        "php": "^8.2",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0"
     },
     "extra": {
         "laravel": {
@@ -30,8 +30,8 @@
         }
     },
     "require-dev": {
-        "orchestra/testbench": "^10.1",
-        "pestphp/pest": "^3.7"
+        "orchestra/testbench": "^10.1 || ^11.0",
+        "pestphp/pest": "^3.7 || ^4.0"
     },
     "config": {
         "allow-plugins": {
@@ -61,7 +61,7 @@
         ],
         "test": [
             "@clear",
-            "@php vendor/bin/phpunit"
+            "@php vendor/bin/pest"
         ]
     }
 }
